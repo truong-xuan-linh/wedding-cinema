@@ -1,0 +1,491 @@
+@import "tailwindcss";
+
+:root {
+  /* Oswald: Vietnamese-ready, condensed — main display font for ALL headings */
+  --font-display: 'Oswald', sans-serif;
+  /* Bebas Neue: Latin-only — only for pure-English big titles (FOREVER, A DAY, etc.) */
+  --font-display-en: 'Bebas Neue', 'Impact', sans-serif;
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', sans-serif;
+  /* Oswald also replaces Courier Prime for UI labels — Vietnamese support */
+  --font-ticket: 'Oswald', sans-serif;
+
+  --cinema-black: #080808;
+  --cinema-dark: #0f0f0f;
+  --cinema-panel: #141414;
+  --cinema-card: #1a1a1a;
+  --cinema-border: #2a2a2a;
+  --cinema-red: #E50914;
+  --cinema-red-dark: #B0060F;
+  --cinema-gold: #C8A84B;
+  --cinema-gold-light: #E8C86A;
+  --cinema-silver: #9CA3AF;
+  --cinema-white: #F5F5F1;
+  --cinema-cream: #FAF7F0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--cinema-black);
+  color: var(--cinema-white);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+/* ===== FILM GRAIN OVERLAY ===== */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 1000;
+  animation: filmGrain 0.5s steps(1) infinite;
+}
+
+@keyframes filmGrain {
+  0%   { transform: translate(0, 0); }
+  10%  { transform: translate(-1%, -1%); }
+  20%  { transform: translate(1%, 0); }
+  30%  { transform: translate(0, 1%); }
+  40%  { transform: translate(-1%, 1%); }
+  50%  { transform: translate(1%, -1%); }
+  60%  { transform: translate(0, -1%); }
+  70%  { transform: translate(-1%, 0); }
+  80%  { transform: translate(1%, 1%); }
+  90%  { transform: translate(0, 1%); }
+  100% { transform: translate(-1%, -1%); }
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--cinema-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--cinema-red);
+  border-radius: 0;
+}
+
+/* ===== TYPOGRAPHY ===== */
+
+/* Vietnamese-safe display — uses Oswald 700 */
+.display-hero {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3rem, 12vw, 9rem);
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.display-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 6vw, 5rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.display-md {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.4rem, 4vw, 3rem);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* English-only (Bebas Neue) — for pure ASCII titles like FOREVER, A DAY */
+.display-en {
+  font-family: var(--font-display-en);
+  font-size: clamp(3rem, 12vw, 9rem);
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.heading-serif {
+  font-family: var(--font-heading);
+  font-style: italic;
+}
+
+.font-ticket {
+  font-family: var(--font-ticket);
+  font-weight: 400;
+}
+
+/* ===== CINEMA COMPONENTS ===== */
+.cinema-card {
+  background: var(--cinema-card);
+  border: 1px solid var(--cinema-border);
+  position: relative;
+}
+
+.cinema-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cinema-red), transparent);
+}
+
+/* ===== NETFLIX ROW HOVER SCALE ===== */
+.poster-card {
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.2s ease, z-index 0s;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.poster-card:hover {
+  transform: scale(1.08);
+  z-index: 10;
+}
+
+/* ===== GOLD TEXT ===== */
+.text-gold {
+  color: var(--cinema-gold);
+}
+
+.text-gold-light {
+  color: var(--cinema-gold-light);
+}
+
+.text-red {
+  color: var(--cinema-red);
+}
+
+.text-cream {
+  color: var(--cinema-cream);
+}
+
+/* ===== GRADIENT TEXT ===== */
+.gradient-text-gold {
+  background: linear-gradient(135deg, var(--cinema-gold) 0%, var(--cinema-gold-light) 50%, var(--cinema-gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ===== BUTTONS ===== */
+.btn-red {
+  background: var(--cinema-red);
+  color: white;
+  font-family: var(--font-ticket);
+  font-size: 0.875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.75rem 2rem;
+  cursor: pointer;
+  transition: background 0.2s;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-red:hover {
+  background: var(--cinema-red-dark);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--cinema-white);
+  font-family: var(--font-ticket);
+  font-size: 0.875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.75rem 2rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid rgba(255,255,255,0.4);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-outline:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: white;
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--cinema-gold) 0%, var(--cinema-gold-light) 100%);
+  color: var(--cinema-black);
+  font-family: var(--font-ticket);
+  font-size: 0.875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.75rem 2rem;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+}
+
+.btn-gold:hover {
+  opacity: 0.85;
+}
+
+/* ===== RATING BADGE ===== */
+.rating-badge {
+  border: 2px solid var(--cinema-silver);
+  color: var(--cinema-silver);
+  font-family: var(--font-ticket);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  letter-spacing: 0.05em;
+  display: inline-block;
+}
+
+/* ===== FILM STRIP ===== */
+.film-strip-holes {
+  display: flex;
+  gap: 6px;
+}
+
+.film-hole {
+  width: 8px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--cinema-black);
+  border: 1px solid rgba(255,255,255,0.1);
+  flex-shrink: 0;
+}
+
+/* ===== TICKET ===== */
+.ticket {
+  background: var(--cinema-card);
+  border: 1px solid var(--cinema-gold);
+  position: relative;
+}
+
+.ticket::before,
+.ticket::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--cinema-black);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.ticket::before {
+  left: -11px;
+  border: 1px solid var(--cinema-gold);
+  border-right: none;
+}
+
+.ticket::after {
+  right: -11px;
+  border: 1px solid var(--cinema-gold);
+  border-left: none;
+}
+
+/* ===== INPUT ===== */
+.cinema-input {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--cinema-border);
+  color: var(--cinema-white);
+  padding: 0.625rem 0.875rem;
+  font-family: var(--font-ticket);
+  font-size: 0.875rem;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.cinema-input:focus {
+  border-color: var(--cinema-red);
+}
+
+.cinema-input::placeholder {
+  color: rgba(255,255,255,0.2);
+}
+
+/* ===== STARS ===== */
+.star-active {
+  color: var(--cinema-gold);
+  text-shadow: 0 0 8px rgba(200,168,75,0.8);
+}
+
+.star-inactive {
+  color: var(--cinema-border);
+}
+
+/* ===== SECTION PADDING ===== */
+.section-pad {
+  padding: 5rem 0;
+}
+
+@media (max-width: 768px) {
+  .section-pad {
+    padding: 3.5rem 0;
+  }
+}
+
+/* ===== VIGNETTE ===== */
+.vignette {
+  background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.7) 100%);
+}
+
+/* ===== SCAN LINE ===== */
+.scanlines {
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0,0,0,0) 0px,
+    rgba(0,0,0,0) 2px,
+    rgba(0,0,0,0.03) 2px,
+    rgba(0,0,0,0.03) 4px
+  );
+}
+
+/* ===== GLOW ===== */
+.glow-red {
+  text-shadow: 0 0 20px rgba(229,9,20,0.6), 0 0 40px rgba(229,9,20,0.3);
+}
+
+.glow-gold {
+  text-shadow: 0 0 20px rgba(200,168,75,0.6), 0 0 40px rgba(200,168,75,0.3);
+}
+
+/* ===== HORIZONTAL SCROLL ROW ===== */
+.scroll-row {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  overflow-y: visible;
+  padding: 1.5rem 0;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scroll-row::-webkit-scrollbar {
+  display: none;
+}
+
+/* ===== COUNTDOWN SEGMENTS ===== */
+.countdown-segment {
+  background: var(--cinema-card);
+  border: 1px solid var(--cinema-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 1.25rem;
+  min-width: 80px;
+  position: relative;
+}
+
+.countdown-segment::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--cinema-border);
+  opacity: 0.6;
+}
+
+@keyframes tickFlip {
+  0% { transform: rotateX(0deg); }
+  50% { transform: rotateX(-90deg); }
+  100% { transform: rotateX(0deg); }
+}
+
+.tick-flip {
+  animation: tickFlip 0.3s ease;
+}
+
+/* ===== SLOT MACHINE ===== */
+.slot-reel {
+  overflow: hidden;
+  height: 80px;
+  position: relative;
+}
+
+@keyframes reelSpin {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(-80px); }
+}
+
+/* ===== SECTION DIVIDER ===== */
+.film-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 1.5rem;
+}
+
+.film-divider::before,
+.film-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cinema-border), transparent);
+}
+
+/* ===== NETFLIX PROGRESS BAR ===== */
+.progress-bar {
+  height: 3px;
+  background: var(--cinema-red);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+
+/* ===== MOBILE FIXES ===== */
+@media (max-width: 480px) {
+  .display-hero {
+    font-size: clamp(2.5rem, 15vw, 4rem);
+  }
+  .countdown-segment {
+    min-width: 64px;
+    padding: 0.75rem 0.875rem;
+  }
+}
+
+/* ===== ANIMATION UTILITIES ===== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseRed {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.animate-pulse-red {
+  animation: pulseRed 2s ease-in-out infinite;
+}
+
+@keyframes tickerMove {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.ticker-track {
+  display: flex;
+  animation: tickerMove 30s linear infinite;
+}
